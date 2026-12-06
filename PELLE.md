@@ -83,10 +83,15 @@ exist") while the run itself completes; full runs write the report.
 |---|---|---|---|
 | QC / trimming | fastp 0.23.4 | none | none |
 | Host removal | Bowtie2 2.5.1 + samtools 1.19.2 | Human GRCh38 (NCBI, iGenomes) | `/sw/data/igenomes/Homo_sapiens/NCBI/GRCh38/Sequence/Bowtie2Index/genome` |
-| Taxonomy (k-mer) | Kraken2 2.1.3 + Bracken 2.9 | `k2_standard_20251015` (RefSeq Standard, 2025-10-15) | `/sw/data/Kraken2_data/prebuilt/k2_standard_20251015` |
+| Taxonomy (k-mer, off by default) | Kraken2 2.1.3 + Bracken 2.9 | `k2_standard_20251015` (RefSeq Standard, 2025-10-15) | `/sw/data/Kraken2_data/prebuilt/k2_standard_20251015` |
 | Taxonomy (markers) | MetaPhlAn 4.1.1 | `mpa_vJun23_CHOCOPhlAnSGB_202403` | `bt2_db_dir` (see above) |
 | Function | HUMAnN 3.9 | ChocoPhlAn v201901_v31, UniRef90 v201901b | `/sw/data/BioBakery_data/3.1-20231102/rackham/{chocophlan,uniref}` |
 | Report | MultiQC 1.21, Krona 2.8.1 | none | none |
+
+**Taxonomic profiler: MetaPhlAn.** HUMAnN is given each sample's MetaPhlAn profile
+(`--taxonomic-profile` in `workflow/rules/functional_profiling/humann.smk`), so taxa and functions
+come from the same profile. Kraken2 + Bracken is an independent second profiler, off by default
+(also the largest job: 160 GB, 20 cores); turn it on with `taxonomic_profile: kraken2: True`.
 
 **Why MetaPhlAn is not the newest DB (vJan26 / MetaPhlAn 4.3):** HUMAnN 3.9 is the newest
 stable HUMAnN (4.0 exists only as alpha on PyPI). HUMAnN 3.9 accepts only vJun23 MetaPhlAn
@@ -167,7 +172,7 @@ database path is set.
 - `profiles/uppmax_pelle/`: new Snakemake 9 profile (Slurm executor plugin, Apptainer); no project
   paths or account in it. Also holds the Snakemake lock file, `install_metaphlan_db.sbatch` and
   `get_test_data.sbatch`.
-- `config/config.yaml`: `/sw/data` DB paths; host removal = Bowtie2; Kraken2, MetaPhlAn and HUMAnN on;
+- `config/config.yaml`: `/sw/data` DB paths; host removal = Bowtie2; MetaPhlAn and HUMAnN on (Kraken2 available, off);
   MetaPhlAn image 4.1.0 -> 4.1.1; fixed `quai.io` typo in the Kaiju image.
 - `metaphlan.smk`: `--nproc {threads}` instead of a hard-coded 10.
 - Snakemake 9 port: `workflow/scripts/common.py` reads remote samplesheet paths (`s3://`, `https://`)
