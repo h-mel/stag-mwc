@@ -5,6 +5,8 @@ from pathlib import Path
 from snakemake.exceptions import WorkflowError
 
 for bbmap_config in config["bbmap"]:
+    if not config["mappers"]["bbmap"]:
+        break  # switched off: define no rules (empty db names give "bbmap//" paths)
     db_name = bbmap_config["db_name"]
     bbmap_output_folder = OUTDIR/"bbmap/{db_name}".format(db_name=db_name)
     bbmap_logdir = LOGDIR/"bbmap/{db_name}".format(db_name=db_name)

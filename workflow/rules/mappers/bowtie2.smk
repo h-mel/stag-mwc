@@ -6,6 +6,8 @@ from snakemake.exceptions import WorkflowError
 
 bt2_db_extensions = (".1.bt2", ".1.bt2l")
 for bt2_config in config["bowtie2"]:
+    if not config["mappers"]["bowtie2"]:
+        break  # switched off: define no rules (empty db names give "bowtie2//" paths)
     bt2_db_name = Path(bt2_config["db_prefix"]).name
     if config["mappers"]["bowtie2"]:
         if not any([Path(bt2_config["db_prefix"]).with_suffix(ext) for ext in bt2_db_extensions]):
