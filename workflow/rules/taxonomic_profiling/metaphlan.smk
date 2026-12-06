@@ -88,8 +88,6 @@ rule metaphlan_krona:
         krona=f"{OUTDIR}/metaphlan/{{sample}}.metaphlan.krona",
     log:
         f"{LOGDIR}/metaphlan/{{sample}}.metaphlan_krona.log",
-    shadow:
-        "shallow"
     shell:
         """
         set +o pipefail  # Small samples can produce empty output files failing the pipeline
@@ -113,8 +111,6 @@ rule combine_metaphlan_tables:
                    caption="../../report/metaphlan_table.rst"),
     log:
         f"{LOGDIR}/metaphlan/combine_metaphlan_tables.log",
-    shadow:
-        "shallow"
     conda:
         "../../envs/metaphlan.yaml"
     container:
@@ -160,8 +156,6 @@ rule plot_metaphlan_heatmap:
             caption="../../report/metaphlan.rst"),
     log:
         f"{LOGDIR}/metaphlan/plot_metaphlan_heatmap.{{level}}_top{{topN}}.log",
-    shadow:
-        "shallow"
     conda:
         "../../envs/stag-mwc.yaml"
     container:
@@ -201,8 +195,6 @@ rule create_metaphlan_krona_plots:
             caption="../../report/metaphlan_krona.rst"),
     log:
         f"{LOGDIR}/metaphlan/create_metaphlan_krona_plots.log",
-    shadow:
-        "shallow"
     conda:
         "../../envs/metaphlan.yaml"
     container:

@@ -49,8 +49,6 @@ rule compare_sketches:
         alltoall=OUTDIR/"sketch_compare/alltoall.txt",
     log:
         LOGDIR/"sketch_compare/comparesketch.log",
-    shadow: 
-        "shallow"
     conda: 
         "../../envs/stag-mwc.yaml"
     container:

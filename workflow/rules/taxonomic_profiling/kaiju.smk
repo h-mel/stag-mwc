@@ -77,8 +77,6 @@ rule kaiju2krona:
         kaiju=OUTDIR/"kaiju/{sample}.kaiju",
     output:
         krona=OUTDIR/"kaiju/{sample}.krona",
-    shadow: 
-        "shallow"
     params:
         nodes=kaiju_config["nodes"],
         names=kaiju_config["names"],
@@ -103,8 +101,6 @@ rule create_kaiju_krona_plot:
         krona_html=report(OUTDIR/"kaiju/all_samples.kaiju.krona.html",
             category="Taxonomic profiling",
             caption="../../report/kaiju_krona.rst")
-    shadow:
-        "shallow"
     conda:
         "../../envs/stag-mwc.yaml"
     container:
@@ -123,8 +119,6 @@ rule kaiju_report:
         OUTDIR/"kaiju/{sample}.kaiju.report_{level}.txt",
     log:
         LOGDIR/"kaiju/kaiju2table.{sample}.{level}.log",
-    shadow: 
-        "shallow"
     params:
         nodes=kaiju_config["nodes"],
         names=kaiju_config["names"],
@@ -154,8 +148,6 @@ rule join_kaiju_reports:
             caption="../../report/kaiju_table.rst")
     log:
         LOGDIR/"kaiju/join_kaiju_reports.{level}.log",
-    shadow: 
-        "shallow"
     params:
         feature_column=kaiju_config["feature_column"],
         value_column=kaiju_config["value_column"],

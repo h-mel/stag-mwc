@@ -176,8 +176,6 @@ rule combine_kreports:
                caption="../../report/kraken2_table.rst"),
     log:
         LOGDIR/"kraken2/combined_kreport.log"
-    shadow:
-        "shallow"
     conda:
         "../../envs/stag-mwc.yaml"
     container:
@@ -199,8 +197,6 @@ rule kreport2krona:
         OUTDIR/"kraken2/{sample}.krona"
     log:
         LOGDIR/"kraken2/{sample}.kreport2krona.log",
-    shadow: 
-        "shallow"
     threads: 1
     conda:
         "../../envs/stag-mwc.yaml"
@@ -222,8 +218,6 @@ rule create_kraken2_krona_plot:
         krona_html=report(OUTDIR/"kraken2/all_samples.kraken2.krona.html",
                           category="Taxonomic profiling",
                           caption="../../report/kraken2_krona.rst"),
-    shadow:
-        "shallow"
     conda:
         "../../envs/stag-mwc.yaml"
     container:
@@ -277,8 +271,6 @@ rule bracken_kreport:
     log:
         LOGDIR/"kraken2/{sample}.bracken.log",
     threads: 2
-    shadow:
-        "shallow"
     conda:
         "../../envs/stag-mwc.yaml"
     container:
@@ -307,8 +299,6 @@ rule bracken_all_levels:
         bracken=OUTDIR/"kraken2/{sample}.{level,[DPOCFGS]}.bracken",
     log:
         LOGDIR/"kraken2/{sample}.{level}.bracken.log",
-    shadow:         # shadow required because est_abundance.py always creates the
-        "shallow"   # sample-level output file with fixed filename: {sample}_bracken.kreport 
     threads: 2
     conda:
         "../../envs/stag-mwc.yaml"
@@ -325,6 +315,7 @@ rule bracken_all_levels:
             --output {output.bracken} \
             --level {wildcards.level} \
             --thresh {params.thresh} \
+            --out-report /dev/null \
             2>&1 > {log}
         """
 
@@ -440,8 +431,6 @@ rule bracken2krona:
     log:
         LOGDIR/"kraken2/{sample}.bracken2krona.log",
     threads: 1
-    shadow:
-        "shallow"
     conda:
         "../../envs/stag-mwc.yaml"
     container:
@@ -462,8 +451,6 @@ rule create_bracken_krona_plot:
         krona_html=report(OUTDIR/"kraken2/all_samples.bracken.krona.html",
                           category="Taxonomic profiling",
                           caption="../../report/bracken_krona.rst"),
-    shadow:
-        "shallow"
     conda:
         "../../envs/stag-mwc.yaml"
     container:

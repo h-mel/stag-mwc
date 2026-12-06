@@ -91,8 +91,6 @@ rule normalize_humann_tables:
     log:
         stdout=f"{LOGDIR}/humann/{{sample}}.humann_sample_{HMN_METHOD}.stdout.log",
         stderr=f"{LOGDIR}/humann/{{sample}}.humann_sample_{HMN_METHOD}.stderr.log",
-    shadow:
-        "shallow"
     conda:
         "../../envs/humann.yaml"
     container:
@@ -138,8 +136,6 @@ rule humann_join_tables:
     log:
         stdout=f"{LOGDIR}/humann/humann_join_tables.stdout.log",
         stderr=f"{LOGDIR}/humann/humann_join_tables.stderr.log",
-    shadow:
-        "shallow"
     conda:
         "../../envs/humann.yaml"
     container:

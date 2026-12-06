@@ -108,8 +108,6 @@ rule krakenuniq_combine_reports:
                 caption="../../report/krakenuniq_table.rst"),
     log:
         LOGDIR/"krakenuniq/all_samples.krakenuniq.log"
-    shadow: 
-        "shallow"
     threads: 1
     conda:
         "../../envs/stag-mwc.yaml"
@@ -189,8 +187,6 @@ rule krakenuniq_kreport2krona:
     log:
         stdout=LOGDIR/"krakenuniq/{sample}.kreport2krona.stdout",
         stderr=LOGDIR/"krakenuniq/{sample}.kreport2krona.stderr",
-    shadow:
-        "shallow"
     threads: 1
     conda:
         "../../envs/stag-mwc.yaml"
@@ -214,8 +210,6 @@ rule krakenuniq_krona_plot:
         krona_html=report(OUTDIR/"krakenuniq/all_samples.krakenuniq.krona.html",
                           category="Taxonomic profiling",
                           caption="../../report/krakenuniq_krona.rst"),
-    shadow:
-        "shallow"
     threads: 1
     conda:
         "../../envs/stag-mwc.yaml"

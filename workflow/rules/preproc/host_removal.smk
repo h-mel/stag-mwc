@@ -103,8 +103,6 @@ if config["host_removal"]["kraken2"]:
                        caption="../../report/host_proportions.rst"),
         log:
             LOGDIR/"host_removal/proportion_host.log",
-        shadow:
-            "shallow"
         conda:
             "../../envs/stag-mwc.yaml"
         container:
