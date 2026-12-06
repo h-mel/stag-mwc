@@ -66,7 +66,7 @@ rule metaphlan:
         """
         metaphlan \
             --input_type fastq \
-            --nproc 10 \
+            --nproc {threads} \
             --sample_id {wildcards.sample} \
             --samout {output.sam_out} \
             --bowtie2out {output.bt2_out} \
@@ -97,7 +97,7 @@ rule metaphlan_krona:
             | grep -E "s__|unclassified" \
             | cut -f1,3 \
             | awk '{{print $2,"\t",$1}}' \
-            | sed 's/|\w__/\t/g' \
+            | sed 's/|\\w__/\t/g' \
             | sed 's/k__//' \
             > {output.krona} \
             2> {log}
@@ -123,7 +123,7 @@ rule combine_metaphlan_tables:
     shell:
         """
         merge_metaphlan_tables.py {input} > {output.txt} 2> {log}
-        sed --in-place 's/\.metaphlan//g' {output.txt} 
+        sed --in-place 's/\\.metaphlan//g' {output.txt} 
         """
 
 

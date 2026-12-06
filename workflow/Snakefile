@@ -8,13 +8,14 @@
 # https://stag-mwc.readthedocs.org
 
 from pathlib import Path
+import re
 import copy
 import subprocess
 import textwrap
 
 from snakemake.exceptions import WorkflowError
 from snakemake.utils import min_version
-min_version("7.24.0")
+min_version("9.27")
 
 from rules.publications import publications
 from scripts.common import UserMessages, SampleSheet
@@ -35,6 +36,7 @@ all_outputs = []
 if config["samplesheet"]:
     samplesheet = SampleSheet(
             samplesheet=config["samplesheet"],
+            storage_registry=storage,
             keep_local=config["keep_local"],
             endpoint_url=config["s3_endpoint_url"],
     )
@@ -45,6 +47,11 @@ else:
     SAMPLES = set(glob_wildcards(INPUTDIR/config["input_fn_pattern"]).sample)
     INPUT_read1 = INPUTDIR/config["input_fn_pattern"].format(sample="{sample}", readpair="1")
     INPUT_read2 = INPUTDIR/config["input_fn_pattern"].format(sample="{sample}", readpair="2")
+
+# {sample} matches only known samples; otherwise e.g. "X.S.bracken" is ambiguous between
+# bracken_kreport (sample="X.S") and bracken_all_levels in samplesheet mode
+wildcard_constraints:
+    sample="|".join(re.escape(s) for s in SAMPLES),
 
 onstart:
     print("\n".join([

@@ -37,11 +37,11 @@ containers:
     bracken: "docker://quay.io/biocontainers/bracken:2.9--py39h1f90b4d_0"
     fastp: "docker://quay.io/biocontainers/fastp:0.23.4--hadf994f_2"
     humann: "docker://quay.io/biocontainers/humann:3.9--py312hdfd78af_0"
-    kaiju: "docker://quai.io/biocontainers/kaiju:1.10.1--h43eeafb_0"
+    kaiju: "docker://quay.io/biocontainers/kaiju:1.10.1--h43eeafb_0"
     kraken2: "docker://quay.io/biocontainers/kraken2:2.1.3--pl5321hdcf5f25_0"
     krakenuniq: "docker://quay.io/biocontainers/krakenuniq:1.0.4--pl5321h6dccd9a_1"
     krona: "docker://quay.io/biocontainers/krona:2.8.1--pl5321hdfd78af_1"
-    metaphlan: "docker://quay.io/biocontainers/metaphlan:4.1.0--pyhca03a8a_0"
+    metaphlan: "docker://quay.io/biocontainers/metaphlan:4.1.1--pyhdfd78af_0"
     multiqc: "docker://quay.io/biocontainers/multiqc:1.21--pyhdfd78af_0"
     samtools: "docker://quay.io/biocontainers/samtools:1.19.2--h50ea8bc_1"
     stag: "oras://ghcr.io/ctmrbio/stag-mwc:stag-mwc-develop"
@@ -52,21 +52,21 @@ containers:
 #########################
 qc_reads: True
 host_removal: 
-    kraken2: True
-    bowtie2: False
+    kraken2: False
+    bowtie2: True
 multiqc_report: True
 naive:
     assess_depth: False
     sketch_compare: False
 taxonomic_profile:
     kaiju: False
-    kraken2: False
+    kraken2: True
     krakenuniq: False
-    metaphlan: False
+    metaphlan: True
 strain_level_profiling:
     strainphlan: False    # Will also run metaphlan. Please make sure you've added bt2_db_dir and bt2_index under metaphlan settings.
 functional_profile:
-    humann: False         # Will also run metaphlan. Please make sure you've added bt2_db_dir and bt2_index under metaphlan settings.
+    humann: True          # Will also run metaphlan. Please make sure you've added bt2_db_dir and bt2_index under metaphlan settings.
 mappers:
     bbmap: False
     bowtie2: False
@@ -88,7 +88,7 @@ remove_host:
         keep_fastq: True         # Keep the host-removed fastq files, set to False to remove them automatically.
         keep_host_fastq: False   # Keep the host-containing fastq files, set to False to remove them automatically.
     bowtie2:
-        db_path: ""              # [Required] Path to bowtie2 database to use for host removal, including database filename prefix (no .1.bt2 etc)
+        db_path: "/sw/data/igenomes/Homo_sapiens/NCBI/GRCh38/Sequence/Bowtie2Index/genome"              # [Required] Path to bowtie2 database to use for host removal, including database filename prefix (no .1.bt2 etc)
         extra: "--sensitive"
         keep_fastq: True         # Keep the host-removed fastq files, set to False to remove them automatically.
 multiqc:
@@ -115,7 +115,7 @@ kaiju:
     run_krona: True
 
 kraken2:
-    db: ""                   # [Required] Path to Kraken2 DB folder
+    db: "/sw/data/Kraken2_data/prebuilt/k2_standard_20251015"                   # [Required] Path to Kraken2 DB folder
     confidence: 0.1          # Kraken2 confidence score, float in [0,1]
     minimum_hit_groups: 2    # Integer, default 2
     extra: ""                # Extra command line arguments for kraken2 (do not add/change output files)
@@ -123,7 +123,7 @@ kraken2:
     keep_kreport: True       # Keep the kreport output files
     run_krona: True
     bracken:
-        kmer_distrib: ""     # [Required for Bracken] Path to kmer_distrib file for Kraken2 DB specified above
+        kmer_distrib: "/sw/data/Kraken2_data/prebuilt/k2_standard_20251015/database150mers.kmer_distrib"     # [Required for Bracken] Path to kmer_distrib file for Kraken2 DB specified above
         levels: "S G"        # Space-separated list of taxonomic levels to produce tables for (e.g. "F G S" for Family, Genus, Species)
         thresh: 10           # Threshold for minimum number of reads from Kraken
     filter_bracken:          # Arguments to filter_bracken_out.py to include/exclude certain taxa
@@ -140,8 +140,8 @@ krakenuniq:
 
 
 metaphlan:
-    bt2_db_dir: ""           # [Required] Path to MetaPhlAn database dir
-    bt2_index: ""            # [Required] Name of MetaPhlAn database index
+    bt2_db_dir: ""           # [Required] Path to MetaPhlAn database dir (see PELLE.md)
+    bt2_index: "mpa_vJun23_CHOCOPhlAnSGB_202403"            # [Required] Name of MetaPhlAn database index
     extra: ""                # Extra command line arguments for MetaPhlAn e.g. "-t rel_ab_w_read_stats"
     keep_bt2: False          # Keep the bowtie2 files
     keep_sam: False          # Keep the sam files, set this to True if you want to run StrainPhlAn.
@@ -168,9 +168,9 @@ strainphlan:
 # Functional profiling
 #########################
 humann:
-    nucleotide_db: ""        # [Required] Path to ChocoPhlAn DB directory.
-    protein_db: ""           # [Required] Path to protein database directory (typically UniRef90).
-    utility_db: ""           # [Required] Path to utility_mapping database.
+    nucleotide_db: "/sw/data/BioBakery_data/3.1-20231102/rackham/chocophlan"        # [Required] Path to ChocoPhlAn DB directory.
+    protein_db: "/sw/data/BioBakery_data/3.1-20231102/rackham/uniref"           # [Required] Path to protein database directory (typically UniRef90).
+    utility_db: "/sw/data/BioBakery_data/3.0-20210423/rackham/utility_mapping"           # [Required] Path to utility_mapping database.
     norm_method: "cpm"       # Normalization scheme: copies per million [cpm], relative abundance [relab]; default=[cpm].
     norm_mode: "community"   # Normalization mode, Normalize all levels by [community] total or [levelwise] totals; default=[community].
     extra: ""                # Extra command line arguments for humann e.g. --bypass-translated-search

@@ -1,7 +1,5 @@
 # This file is part of StaG-mwc
 import csv
-from snakemake.remote.S3 import RemoteProvider as S3RemoteProvider
-from snakemake.remote.HTTP import RemoteProvider as HTTPRemoteProvider
  
 class UserMessages():
     """
@@ -37,17 +35,16 @@ class SampleSheet():
     UniqueSampleName1\tinput/sample1_1.fq.gz\tinput/sample1_2.fq.gz
     OtherSample2\ts3://bucket/QWERTY12345_1.fq.gz\ts3://bucket/QWERTY12345_2.fq.gz
     """
-    def __init__(self, samplesheet, keep_local=False, endpoint_url="http://s3.amazonaws.com"):
+    def __init__(self, samplesheet, storage_registry, keep_local=False, endpoint_url="http://s3.amazonaws.com"):
+        """storage_registry: the Snakefile's `storage` object (Snakemake >=8 storage plugins)."""
         self.sample_info = {}
-        self.S3 = S3RemoteProvider(host=endpoint_url)
-        self.HTTP = HTTPRemoteProvider()
         self.required_columns = ("sample_id", "fastq_1", "fastq_2")
 
         def create_provider(uri):
             if uri.startswith("s3://"):
-                return self.S3.remote(uri.lstrip("s3://"), keep_local=keep_local)
+                return storage_registry(uri, keep_local=keep_local, endpoint_url=endpoint_url)
             if uri.startswith(("http://", "https://")):
-                return self.HTTP.remote(uri.split("//", maxsplit=1)[1], keep_local=keep_local)
+                return storage_registry(uri, keep_local=keep_local)
             else:
                 return uri
 

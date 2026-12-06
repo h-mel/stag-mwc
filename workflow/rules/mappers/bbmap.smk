@@ -51,7 +51,7 @@ for bbmap_config in config["bbmap"]:
         citations.add(publications["BBMap"])
 
     rule:
-        f"""BBMap reads to {db_name}"""
+        """BBMap reads to a mapping database"""
         name: f"bbmap_{db_name}"
         input:
             read1=OUTDIR/"host_removal/{sample}_1.fq.gz",
@@ -104,7 +104,7 @@ for bbmap_config in config["bbmap"]:
         raise WorkflowError("Must define annotation column(s) for count table production!")
 
     rule:
-        f"""Summarize read counts for {db_name}"""
+        """Summarize BBMap read counts"""
         name: f"bbmap_counts_{db_name}"
         input:
             rpkms=expand(OUTDIR/"bbmap/{db_name}/{sample}.rpkm.txt",
@@ -143,7 +143,7 @@ for bbmap_config in config["bbmap"]:
 
     fc_config = bbmap_config["featureCounts"]
     rule:
-        f"""Summarize feature counts for {db_name}"""
+        """Summarize BBMap feature counts"""
         name: f"bbmap_feature_counts_{db_name}"
         input:
             bams=expand(OUTDIR/"bbmap/{db_name}/{sample}.bam",
@@ -187,6 +187,6 @@ for bbmap_config in config["bbmap"]:
                 -f1,7- \
                 {output.counts}  \
                 | sed '1d' \
-                | sed 's|\t\w\+/bbmap/{params.dbname}/|\t|g' \
+                | sed 's|\t\\w\\+/bbmap/{params.dbname}/|\t|g' \
                 > {output.counts_table}
             """

@@ -191,7 +191,7 @@ for bt2_config in config["bowtie2"]:
                 -f1,7- \
                 {output.counts}  \
                 | sed '1d' \
-                | sed 's|\t\w\+/bowtie2/{params.dbname}/|\t|g' \
+                | sed 's|\t\\w\\+/bowtie2/{params.dbname}/|\t|g' \
                 > {output.counts_table}
             """
 

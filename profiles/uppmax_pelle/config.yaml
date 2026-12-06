@@ -1,0 +1,54 @@
+# Snakemake profile for StaG-mwc on UPPMAX Pelle (Snakemake 9 + Slurm executor plugin)
+# Pelle nodes: 96 cores, ~772 GB RAM (~8 GB/core), partition "pelle".
+# Compute project: `export SBATCH_ACCOUNT=<project>` before running (used as slurm_account).
+# Without it the Slurm plugin would guess the account from your last job.
+# Container cache: add `--apptainer-prefix <dir>` to share images across analyses;
+# without it, images go to $APPTAINER_CACHEDIR if set, else .snakemake/singularity in this clone.
+
+configfile: config/config.yaml
+executor: slurm
+jobs: 100
+keep-going: False
+rerun-incomplete: True
+printshellcmds: True
+scheduler: greedy
+latency-wait: 60
+local-cores: 2
+software-deployment-method: apptainer
+# /proj, /sw/data (-> /data -> /gorilla/dataset) resolve into /gorilla; bind all of them
+apptainer-args: "-B /proj,/sw,/gorilla,/data,/scratch"
+
+default-resources:
+  slurm_account: $SBATCH_ACCOUNT
+  slurm_partition: pelle
+  runtime: 60          # minutes
+  mem_mb: 16000
+  tmpdir: /scratch
+set-threads:
+  fastp: 8
+  bowtie2_host_removal: 16
+  bt2_sam2bam: 4
+  bt2_get_unmapped_pairs: 4
+  bt2_sort_bam_files: 4
+  bt2_get_read_pairs: 4
+  kraken2: 20
+  metaphlan: 16
+  humann: 32
+set-resources:
+  fastp:
+    mem_mb: 32000
+    runtime: 120
+  bowtie2_host_removal:
+    mem_mb: 64000
+    runtime: 360
+  bt2_sort_bam_files:
+    mem_mb: 32000
+  kraken2:
+    mem_mb: 160000
+    runtime: 240
+  metaphlan:
+    mem_mb: 64000
+    runtime: 360
+  humann:
+    mem_mb: 256000
+    runtime: 1440
