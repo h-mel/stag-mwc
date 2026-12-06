@@ -1,6 +1,8 @@
 # StaG-mwc on UPPMAX Pelle
 
-Branch `pelle` = upstream StaG-mwc `develop` (commit `10f941d`, v0.7.1-dev, Aug 2024)
+Repository: <https://github.com/h-mel/stag-mwc>, branch `pelle` (a fork of
+[ctmrbio/stag-mwc](https://github.com/ctmrbio/stag-mwc)). Branch `pelle` = upstream `develop`
+(commit `10f941d`, v0.7.1-dev, Aug 2024)
 plus a Pelle Slurm profile and Pelle database paths. Every tool runs from a pinned
 container. Any Pelle user can run it; members of `hmel-2025-2-43` skip the one-time setup.
 
@@ -8,7 +10,7 @@ container. Any Pelle user can run it; members of `hmel-2025-2-43` skip the one-t
 
 | Component | Members of hmel-2025-2-43 | Other Pelle users |
 |---|---|---|
-| Workflow code | clone `/proj/hmel-2025-2-43/stag-mwc/stag-mwc`, branch `pelle` | same |
+| Workflow code | `git clone -b pelle https://github.com/h-mel/stag-mwc` | same |
 | Bowtie2 GRCh38, Kraken2, HUMAnN databases | `/sw/data` (UPPMAX-maintained) | same |
 | Snakemake 9.27.2 + Slurm plugin | `/proj/hmel-2025-2-43/stag-mwc/envs/snakemake-9.27.2` | build from `profiles/uppmax_pelle/snakemake.explicit.txt` |
 | MetaPhlAn database | `/proj/hmel-2025-2-43/stag-mwc/databases/metaphlan` | install with `profiles/uppmax_pelle/install_metaphlan_db.sbatch` (~33 GB) |
@@ -19,9 +21,7 @@ container. Any Pelle user can run it; members of `hmel-2025-2-43` skip the one-t
 ```bash
 export SBATCH_ACCOUNT=<your compute project>
 S=/proj/<your-project>/stag                       # one folder for your StaG setup
-git clone -b pelle /proj/hmel-2025-2-43/stag-mwc/stag-mwc $S/stag-mwc
-# If git refuses with "dubious ownership" (repo owned by another user), run once:
-#   git config --global --add safe.directory /proj/hmel-2025-2-43/stag-mwc/stag-mwc
+git clone -b pelle https://github.com/h-mel/stag-mwc $S/stag-mwc
 
 # Snakemake 9.27.2 + Slurm plugin, exact package set of the tested env (~1 min)
 module load Miniforge3/25.3.0-3
@@ -37,7 +37,7 @@ mkdir -p $S/containers
 
 ```bash
 # 1. One clone per analysis, inside your own project
-git clone -b pelle /proj/hmel-2025-2-43/stag-mwc/stag-mwc /proj/<your-project>/<analysis>
+git clone -b pelle https://github.com/h-mel/stag-mwc /proj/<your-project>/<analysis>
 cd /proj/<your-project>/<analysis>
 
 # 2. Edit config/config.yaml
@@ -70,7 +70,7 @@ exist") while the run itself completes; full runs write the report.
 ## Reproducibility
 
 - The analysis clone is the record of what ran: StaG's docs (`docs/source/installation.rst`)
-  intend one clone per analysis. `git log -1` in it gives the workflow commit.
+  intend one clone per analysis. `git describe --tags` in it gives the release and commit.
 - Tools: container images pinned by version in `config/config.yaml`. Snakemake: exact packages
   with md5 in `profiles/uppmax_pelle/snakemake.explicit.txt`. Databases: versions below.
 - To check a new setup against the test run below:
