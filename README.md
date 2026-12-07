@@ -11,8 +11,9 @@ is an optional second taxonomic profiler: set `taxonomic_profile: kraken2: True`
 
 ## 1. Tools and databases
 
-**Members of hmel-2025-2-43: nothing to install.** Everything is ready in
-`/proj/hmel-2025-2-43/stag-mwc`; go to step 2.
+**Members of hmel-2025-2-43: nothing to install.** The tools below are ready in
+`/proj/hmel-2025-2-43/stag-mwc`; go to step 2. Each analysis still gets its own clone from GitHub
+(step 2). Don't run analyses in the `stag-mwc` folder there: it is the copy updates are pushed from.
 
 | What | Folder in `/proj/hmel-2025-2-43/stag-mwc` |
 |---|---|
