@@ -135,6 +135,7 @@ database path is set.
 
 ## Changes vs upstream `develop`
 
+- `README.md`: the Pelle guide; the upstream README is kept as `README.upstream.md`.
 - `profiles/uppmax_pelle/`: new Snakemake 9 profile (Slurm executor plugin, Apptainer); no project
   paths or account in it. Also holds the Snakemake lock file, `install_metaphlan_db.sbatch` and
   `get_test_data.sbatch`.

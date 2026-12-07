@@ -12,6 +12,7 @@
 !profiles
 !profiles/**
 !README.md
+!README.upstream.md
 !.test
 !workflow
 !workflow/**
