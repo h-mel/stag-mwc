@@ -21,7 +21,7 @@ is an optional second taxonomic profiler: set `taxonomic_profile: kraken2: True`
 | Container images for every step | `containers` |
 
 **Other Pelle users: set up once** in your own project. This builds the same folder layout, so
-step 2 is identical for everyone. About 20 minutes, mostly the MetaPhlAn download (26 GB, 33 GB
+step 2 is identical for everyone. 20 to 40 minutes, mostly the MetaPhlAn download (26 GB, 33 GB
 installed).
 
 ```bash
@@ -34,7 +34,7 @@ module load Miniforge3/25.3.0-3
 CONDA_PKGS_DIRS=$B/conda_pkgs conda create -y -p $B/envs/snakemake-9.27.2 \
     --file $B/stag-mwc/profiles/uppmax_pelle/snakemake.explicit.txt
 
-# MetaPhlAn database: a Slurm job (~20 min); its log is slurm-<jobid>.out in this folder
+# MetaPhlAn database: a Slurm job (20 to 40 min); its log is slurm-<jobid>.out in this folder
 sbatch $B/stag-mwc/profiles/uppmax_pelle/install_metaphlan_db.sbatch $B/databases/metaphlan
 mkdir -p $B/containers      # images are downloaded here on your first run (~4 GB)
 ```

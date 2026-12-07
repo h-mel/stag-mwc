@@ -60,8 +60,13 @@ branch; `min_version("9.27")` refuses it.
 ## Test runs
 
 Input: two public paired-end vaginal metagenomes from PRJNA797778, SRR17635670 and SRR17635557,
-downloaded with `get_test_data.sbatch`. Both runs: 57 steps, all completed, StaG report written
-(Snakemake 9 run: 21 Slurm jobs; the other steps are StaG's local rules, run on the login node).
+downloaded with `get_test_data.sbatch`. Reference: the Snakemake 9 run below,
+`/proj/hmel-2025-2-43/stag-mwc/test/stag-mwc_test_sm9` (Kraken2 on).
+
+### Snakemake 9 vs 7 (2026-12-06)
+
+Both runs: 57 steps, all completed, StaG report written (Snakemake 9 run: 21 Slurm jobs; the other
+steps are StaG's local rules, run on the login node).
 
 - Snakemake 9.27.2 (this profile): `/proj/hmel-2025-2-43/stag-mwc/test/stag-mwc_test_sm9`
 - Snakemake 7.32.4 (earlier profile): `/proj/hmel-2025-2-43/stag-mwc/test/stag-mwc_test`
@@ -91,6 +96,23 @@ These timings are for ~2.5 to 2.9 M read pairs. Deeper samples take longer: rais
 (minutes) in the profile. Kraken2's MaxRSS equalled its request in both runs (125 GB in the
 Snakemake 7 run, 160 GB here), and the 125 GB run completed too; the 160 GB request is not shown to
 be needed (likely cached database pages counted in MaxRSS; not verified).
+
+### Clean-shell runs of the documented commands (2026-12-07)
+
+Each run started from a clean shell (`env -i`), ran the documented commands with only the
+placeholders filled in (the first run used the earlier setup notes, the "README blocks" runs
+README.md as written), and was compared with the reference. All ended with exit code 0 and a
+StaG report.
+
+| Run (commit) | Install | Profilers | Steps | Compared with the reference |
+|---|---|---|---|---|
+| Other user, own install (`415fe7e`) | own env, DB, containers | MetaPhlAn, HUMAnN | 28 | read counts, MetaPhlAn, 3 HUMAnN tables: byte-identical |
+| Member, samplesheet (`415fe7e`) | shared | + Kraken2/Bracken | 57 | read counts, HUMAnN: byte-identical. MetaPhlAn, Kraken2, Bracken S/G: same values, columns in samplesheet order |
+| Member, README blocks (`8ce8484`) | shared | MetaPhlAn, HUMAnN | 28 | read counts, HUMAnN: byte-identical. MetaPhlAn: same values, columns and rows in another order (fixed in `f93a161`) |
+| Other user, README blocks (`f93a161`) | own env, DB, containers | MetaPhlAn, HUMAnN | 28 | read counts, MetaPhlAn, 3 HUMAnN tables: byte-identical; no warnings |
+
+`install_metaphlan_db.sbatch` took 18, 32 and 36 min in three installs (`sacct`). Both fresh
+installs checked were md5-identical to the shared database, file by file.
 
 ## Pelle specifics (already in the profile)
 
@@ -133,3 +155,8 @@ database path is set.
   remaining shadow rules.
 - `workflow/Snakefile`: `{sample}` is constrained to the known sample names. Without this, samplesheet
   input fails on Snakemake 7 and 9 alike ("Rules bracken_kreport and bracken_all_levels are ambiguous").
+  Samples found in `inputdir` are sorted: they were a Python set, whose order changes between runs,
+  so two runs on the same data wrote combined tables with columns and rows in different orders.
+- `bbmap.smk`, `bowtie2.smk`: mapping rules are defined only when that mapper is switched on.
+  Switched off (the default), the empty database names gave `bbmap//` paths and 20 Snakemake
+  warnings per run.

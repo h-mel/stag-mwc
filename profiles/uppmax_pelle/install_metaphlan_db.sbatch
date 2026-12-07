@@ -4,7 +4,7 @@
 #SBATCH -t 06:00:00
 #SBATCH -J mpa_vJun23_install
 # MetaPhlAn DB for StaG-mwc on Pelle: mpa_vJun23_CHOCOPhlAnSGB_202403 (MetaPhlAn 4.1.1 / HUMAnN 3.9), ~33 GB.
-# Usage: export SBATCH_ACCOUNT=<project>; sbatch install_metaphlan_db.sbatch /proj/<project>/metaphlan_db
+# Usage: export SBATCH_ACCOUNT=<project>; sbatch install_metaphlan_db.sbatch /proj/<project>/stag-mwc/databases/metaphlan
 # Not `metaphlan --install`: its download stalls on Pelle, and the Pelle MetaPhlAn module has no
 # bowtie2 on PATH, so it discards the prebuilt indexes. Fetch, md5-check and unpack by hand.
 set -euo pipefail
