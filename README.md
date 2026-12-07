@@ -18,7 +18,7 @@ is an optional second taxonomic profiler: set `taxonomic_profile: kraken2: True`
 |---|---|
 | Snakemake 9.27.2 + Slurm plugin | `envs/snakemake-9.27.2` |
 | MetaPhlAn database (vJun23) | `databases/metaphlan` |
-| Container images for every step | `containers` |
+| Container images for the default and Kraken2 steps (others download here on first use) | `containers` |
 
 **Other Pelle users: set up once** in your own project. This builds the same folder layout, so
 step 2 is identical for everyone. 20 to 40 minutes, mostly the MetaPhlAn download (26 GB, 33 GB
